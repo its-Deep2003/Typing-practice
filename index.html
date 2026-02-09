@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeMaster Pro - Professional Typing Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-keyboard"></i>
+                <h1>TypeMaster<span>Pro</span></h1>
+            </div>
+            <nav class="nav-controls">
+                <button class="nav-btn" id="settings-toggle" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="nav-btn" id="leaderboard-toggle" title="Leaderboard">
+                    <i class="fas fa-trophy"></i>
+                </button>
+                <button class="nav-btn" id="theme-toggle" title="Toggle Theme">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel" id="settings-panel">
+            <div class="settings-group">
+                <h3><i class="fas fa-clock"></i> Timer Mode</h3>
+                <div class="option-buttons">
+                    <button class="option-btn" data-time="15">15s</button>
+                    <button class="option-btn active" data-time="30">30s</button>
+                    <button class="option-btn" data-time="60">60s</button>
+                    <button class="option-btn" data-time="120">120s</button>
+                    <button class="option-btn" data-time="custom">Custom</button>
+                </div>
+                <input type="number" id="custom-time" class="custom-input hidden" placeholder="Enter seconds" min="10"
+                    max="300">
+            </div>
+
+            <div class="settings-group">
+                <h3><i class="fas fa-signal"></i> Difficulty</h3>
+                <div class="option-buttons">
+                    <button class="option-btn difficulty-btn" data-difficulty="easy">Easy</button>
+                    <button class="option-btn difficulty-btn active" data-difficulty="medium">Medium</button>
+                    <button class="option-btn difficulty-btn" data-difficulty="hard">Hard</button>
+                    <button class="option-btn difficulty-btn" data-difficulty="expert">Expert</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3><i class="fas fa-volume-up"></i> Sound Type</h3>
+                <div class="option-buttons">
+                    <button class="option-btn sound-btn active" data-sound="click">Click</button>
+                    <button class="option-btn sound-btn" data-sound="mechanical">Mechanical</button>
+                    <button class="option-btn sound-btn" data-sound="typewriter">Typewriter</button>
+                    <button class="option-btn sound-btn" data-sound="soft">Soft</button>
+                    <button class="option-btn sound-btn" data-sound="none">None</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h3><i class="fas fa-font"></i> Typing Mode</h3>
+                <div class="option-buttons">
+                    <button class="option-btn mode-btn active" data-mode="character">Character</button>
+                    <button class="option-btn mode-btn" data-mode="word">Word-by-Word</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Panel -->
+        <div class="leaderboard-panel hidden" id="leaderboard-panel">
+            <div class="leaderboard-header">
+                <h2><i class="fas fa-trophy"></i> Leaderboard</h2>
+                <button class="clear-btn" id="clear-leaderboard">Clear All</button>
+            </div>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="30">30s</button>
+                <button class="tab-btn" data-tab="60">60s</button>
+                <button class="tab-btn" data-tab="120">120s</button>
+            </div>
+            <div class="leaderboard-list" id="leaderboard-list">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Container -->
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <div class="stat-info">
+                        <span class="value" id="wpm">0</span>
+                        <span class="label">WPM</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="stat-info">
+                        <span class="value" id="accuracy">100%</span>
+                        <span class="label">Accuracy</span>
+                    </div>
+                </div>
+                <div class="stat-box timer-box">
+                    <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
+                    <div class="stat-info">
+                        <span class="value" id="timer">30s</span>
+                        <span class="label">Time Left</span>
+                    </div>
+                    <div class="timer-progress">
+                        <div class="timer-bar" id="timer-bar"></div>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-keyboard"></i></div>
+                    <div class="stat-info">
+                        <span class="value" id="chars">0/0</span>
+                        <span class="label">Characters</span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="stat-info">
+                        <span class="value" id="raw-wpm">0</span>
+                        <span class="label">Raw WPM</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Audio Files -->
+            <audio id="sound-click" src="click.mp3" preload="auto"></audio>
+            <audio id="sound-mechanical" src="sounds/mechanical.mp3" preload="auto"></audio>
+            <audio id="sound-typewriter" src="sounds/typewriter.mp3" preload="auto"></audio>
+            <audio id="sound-soft" src="sounds/soft.mp3" preload="auto"></audio>
+            <!-- Typing Area -->
+            <div class="typing-area-wrapper">
+                <div class="mode-indicator" id="mode-indicator">
+                    <span class="difficulty-tag" id="difficulty-tag">Medium</span>
+                    <span class="mode-tag" id="mode-tag">Character Mode</span>
+                </div>
+
+                <div class="typing-text" id="typing-text">
+                    <p id="text-display"></p>
+                </div>
+
+                <!-- Character Mode Input -->
+                <input type="text" id="char-input" class="input-field" autocomplete="off" autocorrect="off"
+                    autocapitalize="off" spellcheck="false">
+
+                <!-- Word Mode Input -->
+                <div class="word-input-container hidden" id="word-input-container">
+                    <input type="text" id="word-input" class="word-input-field"
+                        placeholder="Type the highlighted word..." autocomplete="off" autocorrect="off"
+                        autocapitalize="off" spellcheck="false">
+                </div>
+
+                <div class="typing-controls">
+                    <button class="control-btn" id="retry-btn">
+                        <i class="fas fa-redo"></i> Restart
+                    </button>
+                    <button class="control-btn" id="new-text-btn">
+                        <i class="fas fa-random"></i> New Text
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Modal -->
+            <div class="results-modal hidden" id="results-modal">
+                <div class="results-content">
+                    <h2><i class="fas fa-flag-checkered"></i> Test Complete!</h2>
+                    <div class="results-stats">
+                        <div class="result-item main-result">
+                            <span class="result-value" id="final-wpm">0</span>
+                            <span class="result-label">WPM</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-value" id="final-accuracy">0%</span>
+                            <span class="result-label">Accuracy</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-value" id="final-raw">0</span>
+                            <span class="result-label">Raw WPM</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-value" id="final-chars">0</span>
+                            <span class="result-label">Characters</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-value" id="final-errors">0</span>
+                            <span class="result-label">Errors</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-value" id="final-time">0s</span>
+                            <span class="result-label">Time</span>
+                        </div>
+                    </div>
+                    <div class="result-message" id="result-message"></div>
+                    <div class="save-score">
+                        <input type="text" id="player-name" placeholder="Enter your name" maxlength="20">
+                        <button class="save-btn" id="save-score-btn">
+                            <i class="fas fa-save"></i> Save Score
+                        </button>
+                    </div>
+                    <div class="results-actions">
+                        <button class="action-btn primary" id="restart-btn">
+                            <i class="fas fa-redo"></i> Try Again
+                        </button>
+                        <button class="action-btn" id="new-test-btn">
+                            <i class="fas fa-random"></i> New Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Press <kbd>Tab</kbd> + <kbd>Enter</kbd> to restart quickly</p>
+            <div class="keyboard-hint">
+                <span>Start typing to begin</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
